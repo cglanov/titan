@@ -34,7 +34,7 @@
     <!-- Left + Center: Blockly Toolbox & Workspace -->
     <section id="blockly-section">
       <div id="blockly-toolbar">
-        <span>Drag blocks from the left toolbox into the workspace</span>
+        <span>Drag blocks from the toolbox • Top stacks with an Event block to run</span>
         <button class="btn btn-clear" id="btn-clear">CLEAR</button>
       </div>
       <div id="blocklyDiv"></div>
@@ -47,7 +47,7 @@
           <span class="triangle-icon"></span>
           <span id="btn-run-text">RUN CODE</span>
         </button>
-        <div class="map-badge" id="status-badge">Ready for commands • Arrow keys active when Forever/Events run</div>
+        <div class="map-badge" id="status-badge">Ready • Attach blocks under "When Run" or an Arrow Key event</div>
       </div>
 
       <canvas id="gameCanvas"></canvas>
@@ -76,8 +76,30 @@
       <block type="move_backward"></block>
       <block type="turn_left"></block>
       <block type="turn_right"></block>
+      <block type="change_x_by">
+        <value name="DELTA">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="change_y_by">
+        <value name="DELTA">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+      </block>
     </category>
+
     <category name="Control" colour="#FFAB19">
+      <block type="wait_seconds">
+        <value name="SECONDS">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+      </block>
       <block type="repeat_times">
         <value name="TIMES">
           <shadow type="math_number">
@@ -87,9 +109,12 @@
       </block>
       <block type="forever_loop"></block>
     </category>
+
     <category name="Sensors" colour="#5CB1D6">
       <block type="if_touching_lake"></block>
+      <block type="if_touching_lake_else"></block>
     </category>
+
     <category name="Math" colour="#59C059">
       <block type="math_random_int">
         <value name="FROM">
@@ -107,7 +132,9 @@
         <field name="NUM">5</field>
       </block>
     </category>
+
     <category name="Events" colour="#FFBF00">
+      <block type="when_run"></block>
       <block type="when_key_pressed">
         <field name="KEY">UP</field>
       </block>
